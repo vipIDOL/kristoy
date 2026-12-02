@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.className += " js";</script>
 <title>KrisToy — в'язані іграшки ручної роботи</title>
 <meta name="description" content="KrisToy — м'які в'язані іграшки ручної роботи для дітей. Зроблено з любов'ю.">
 <meta name="theme-color" content="#FFF8F0">
@@ -62,9 +63,9 @@ h2{font-size:clamp(1.9rem,3.9vw,2.9rem)}
 .eyebrow::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--butter);
   box-shadow:inset 0 0 0 1px var(--line)}
 
-/* поява з пружним відскоком */
-.rv{opacity:0;transform:translateY(30px) scale(.97)}
-.rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .9s cubic-bezier(.2,1.5,.35,1)}
+/* поява з пружним відскоком (тільки коли JS живий — інакше все видно одразу) */
+html.js .rv{opacity:0;transform:translateY(30px) scale(.97)}
+html.js .rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .9s cubic-bezier(.2,1.5,.35,1)}
 
 /* ---------- НАВІГАЦІЯ ---------- */
 .nav{padding:22px 0;position:relative;z-index:3}
@@ -119,7 +120,8 @@ h2{font-size:clamp(1.9rem,3.9vw,2.9rem)}
 
 /* ---------- СТРІЧКА ---------- */
 .marquee{background:var(--ink);color:var(--paper);margin:40px 0 0;padding:16px 0;overflow:hidden;position:relative;z-index:2}
-.marquee div{display:flex;gap:34px;width:max-content;animation:slide 26s linear infinite}
+.marquee div{display:flex;gap:34px;width:max-content}
+html.js .marquee div{animation:slide 26s linear infinite}
 .marquee span{font-family:var(--disp);font-weight:700;letter-spacing:.06em;font-size:.9rem;
   text-transform:uppercase;display:inline-flex;align-items:center;gap:34px;white-space:nowrap}
 .marquee span::after{content:"●";color:var(--butter);font-size:.7rem}
@@ -231,7 +233,8 @@ footer b{color:var(--coral-dk)}
   </section>
 
   <div class="marquee" aria-hidden="true">
-    <div id="mq"></div>
+    <!-- статична копія для випадку без JS; з JS перезаписується під обрану мову -->
+    <div id="mq"><span>Ручна робота</span><span>Гіпоалергенна пряжа</span><span>Безпечний наповнювач</span><span>Один майстер</span><span>Без конвеєра</span><span>Доставка по країні</span><span>На замовлення</span><span>Можна прати</span></div>
   </div>
 
   <section id="about">
@@ -259,7 +262,21 @@ footer b{color:var(--coral-dk)}
         <h2 data-i18n="gallery_title">Наші роботи</h2>
         <p class="lead" data-i18n="gallery_subtitle">Тут стануть реальні фото. Поки — м'які заглушки з фактурою полотна.</p>
       </div>
-      <div class="works" id="grid"></div>
+      <!-- статична копія українською для випадку без JS; з JS перемальовується під обрану мову -->
+      <div class="works" id="grid">
+        <article class="work rv"><div class="work__ph"><em>🐻</em><small>фото сюди</small></div>
+          <div class="work__b"><b>Ведмедик Тьопа</b><span>звірята</span></div></article>
+        <article class="work rv"><div class="work__ph"><em>🐰</em><small>фото сюди</small></div>
+          <div class="work__b"><b>Зайка Міла</b><span>звірята</span></div></article>
+        <article class="work rv"><div class="work__ph"><em>🦊</em><small>фото сюди</small></div>
+          <div class="work__b"><b>Лисенятко Рудик</b><span>звірята</span></div></article>
+        <article class="work rv"><div class="work__ph"><em>🐘</em><small>фото сюди</small></div>
+          <div class="work__b"><b>Слоненя Пуф</b><span>звірята</span></div></article>
+        <article class="work rv"><div class="work__ph"><em>🎀</em><small>фото сюди</small></div>
+          <div class="work__b"><b>Лялька Аліса</b><span>ляльки</span></div></article>
+        <article class="work rv"><div class="work__ph"><em>🌟</em><small>фото сюди</small></div>
+          <div class="work__b"><b>Мобіль для малюка</b><span>немовлятам</span></div></article>
+      </div>
     </div>
   </section>
 
@@ -280,7 +297,7 @@ footer b{color:var(--coral-dk)}
   </section>
 </main>
 
-<footer>© <span id="year"></span> <b>KrisToy</b> · <span data-i18n="footer">В'язані іграшки ручної роботи · Зроблено з ❤️</span></footer>
+<footer>© <span id="year">2026</span> <b>KrisToy</b> · <span data-i18n="footer">В'язані іграшки ручної роботи · Зроблено з ❤️</span></footer>
 
 <script>
 /* ==================== ПЕРЕКЛАДИ ==================== */
