@@ -5,666 +5,693 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KrisToy — в'язані іграшки ручної роботи</title>
 <meta name="description" content="KrisToy — м'які в'язані іграшки ручної роботи для дітей. Зроблено з любов'ю.">
+<meta name="theme-color" content="#FFF8F0">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="KrisToy — в'язані іграшки ручної роботи">
 <meta property="og:description" content="KrisToy — м'які в'язані іграшки ручної роботи для дітей. Зроблено з любов'ю.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FF7A59'/%3E%3Cg stroke='%23FFF8F0' stroke-width='2.6' fill='none' stroke-linecap='round'%3E%3Cpath d='M7 22 Q11 9 16 22'/%3E%3Cpath d='M16 22 Q21 9 26 22'/%3E%3Cpath d='M2.5 15 Q6.5 3 11.5 15'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@300..900&family=Rubik:wght@300..900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --cream:#FAF4EA;
-    --sand:#EFE3D1;
-    --terracotta:#C77856;
-    --terracotta-dark:#A85E3E;
-    --sage:#8FA37E;
-    --brown:#4A342A;
-    --muted:#7B6A5E;
-    --white:#FFFDF9;
-  }
+/* ==========================================================================
+   KrisToy — «М'яке тіло»
+   Ідея: усе на сторінці поводиться як плюш — мнеться, пружинить, обіймає.
+   Головний ефект: в'язаний ведмедик із м'якотілою фізикою під курсором.
+   ========================================================================== */
 
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Nunito', sans-serif;
-    color:var(--brown);
-    background:var(--cream);
-    line-height:1.6;
-    overflow-x:hidden;
-  }
+:root{
+  --paper:#FFF8F0;
+  --card:#FFFFFF;
+  --ink:#2C211D;
+  --ink-soft:#6B5A52;
+  --coral:#FF7A59;
+  --coral-dk:#E85D3B;
+  --butter:#FFC44D;
+  --sky:#7CC7E8;
+  --mint:#8FDCBA;
+  --plum:#B98CD8;
+  --line:rgba(44,33,29,.10);
+  --sh:0 26px 50px -30px rgba(44,33,29,.45);
+  --disp:'Rubik',system-ui,sans-serif;
+  --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --hand:'Caveat',cursive;
+  --knit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cg fill='none' stroke='%232C211D' stroke-opacity='.14' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M1 11 Q4 1.5 7 11'/%3E%3Cpath d='M9 11 Q12 1.5 15 11'/%3E%3Cpath d='M-3 5 Q0 -4.5 3 5'/%3E%3Cpath d='M13 5 Q16 -4.5 19 5'/%3E%3C/g%3E%3C/svg%3E");
+  --knit-big:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='13'%3E%3Cg fill='none' stroke='%23EFE7DB' stroke-opacity='.22' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M1 12 Q4.5 2 8 12'/%3E%3Cpath d='M9 12 Q12.5 2 16 12'/%3E%3Cpath d='M-3.5 5.5 Q0 -4.5 3.5 5.5'/%3E%3Cpath d='M13.5 5.5 Q17 -4.5 20.5 5.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.62;overflow-x:hidden}
+a{color:inherit}
 
-  body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    background-image:
-      radial-gradient(circle at 20% 15%, rgba(199,120,86,.08) 0, transparent 40%),
-      radial-gradient(circle at 85% 60%, rgba(143,163,126,.10) 0, transparent 45%),
-      radial-gradient(circle at 10% 90%, rgba(199,120,86,.07) 0, transparent 40%);
-    pointer-events:none;
-    z-index:-1;
-  }
+/* м'які кольорові плями на фоні */
+.blobs-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blobs-bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5}
+.blobs-bg i:nth-child(1){width:46vw;height:46vw;background:var(--butter);top:-14vw;left:-10vw}
+.blobs-bg i:nth-child(2){width:40vw;height:40vw;background:var(--sky);top:34vh;right:-14vw;opacity:.42}
+.blobs-bg i:nth-child(3){width:38vw;height:38vw;background:var(--mint);bottom:-8vw;left:12vw;opacity:.4}
 
-  .container{
-    max-width:1100px;
-    margin:0 auto;
-    padding:0 24px;
-  }
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px;position:relative;z-index:2}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.06;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,5.4vw,4.1rem)}
+h2{font-size:clamp(1.9rem,3.9vw,2.9rem)}
+.lead{color:var(--ink-soft);font-size:1.06rem;max-width:54ch}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.74rem;font-weight:800;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.eyebrow::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--butter);
+  box-shadow:inset 0 0 0 1px var(--line)}
 
-  /* ---------- ЛОГОТИП ---------- */
-  .logo{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    text-decoration:none;
-    color:var(--brown);
-  }
+/* поява з пружним відскоком */
+.rv{opacity:0;transform:translateY(30px) scale(.97)}
+.rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .9s cubic-bezier(.2,1.5,.35,1)}
 
-  .logo__mark{
-    width:42px;
-    height:42px;
-    border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, var(--sand), var(--terracotta));
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:1.2rem;
-    box-shadow:0 4px 12px -4px rgba(199,120,86,.5);
-    flex-shrink:0;
-  }
+/* ---------- НАВІГАЦІЯ ---------- */
+.nav{padding:22px 0;position:relative;z-index:3}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo__mk{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:1.2rem;
+  background:var(--coral);box-shadow:0 10px 18px -10px var(--coral-dk);
+  transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+.logo:hover .logo__mk{transform:rotate(-8deg) scale(1.06)}
+.logo b{font-family:var(--disp);font-weight:800;font-size:1.3rem}
+.logo b em{font-style:normal;color:var(--coral)}
+.nav__l{display:flex;gap:8px}
+.nav__l a{text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 16px;border-radius:999px;
+  transition:background .25s}
+.nav__l a:hover{background:#fff;box-shadow:var(--sh)}
+.lang{display:inline-flex;background:#fff;border-radius:999px;padding:4px;box-shadow:var(--sh)}
+.lang button{border:none;background:transparent;cursor:pointer;font-family:var(--body);
+  font-size:.74rem;font-weight:800;padding:7px 12px;border-radius:999px;color:var(--ink-soft);
+  transition:background .2s,color .2s}
+.lang button:hover{color:var(--ink)}
+.lang button.is-active{background:var(--ink);color:#fff}
+@media(max-width:880px){.nav__l{display:none}}
 
-  .logo__text{
-    font-family:'Cormorant Garamond', serif;
-    font-size:1.7rem;
-    font-weight:700;
-    letter-spacing:.02em;
-  }
+/* ---------- КНОПКИ ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;
+  font-family:var(--disp);font-weight:700;font-size:.95rem;text-decoration:none;border:none;cursor:pointer;
+  transition:transform .3s cubic-bezier(.2,1.7,.35,1),box-shadow .3s,background .3s}
+.btn--p{background:var(--coral);color:#fff;box-shadow:0 16px 30px -14px rgba(255,122,89,.95)}
+.btn--p:hover{transform:translateY(-4px) scale(1.03)}
+.btn--p:active{transform:translateY(0) scale(.95)}
+.btn--s{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.btn--s:hover{transform:translateY(-4px) scale(1.03)}
+.btn--s:active{transform:scale(.95)}
 
-  .logo__text em{
-    font-style:italic;
-    color:var(--terracotta);
-  }
+/* ---------- HERO ---------- */
+.hero{padding:44px 0 70px}
+.hero__g{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero h1{margin:18px 0 20px}
+.hero h1 span{color:var(--coral)}
+.hero .lead{margin-bottom:32px}
+.hero__b{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hint{font-family:var(--hand);font-size:1.3rem;color:var(--ink-soft);margin-top:26px;display:flex;align-items:center;gap:8px}
+.hint i{display:inline-block;animation:poke 2.4s ease-in-out infinite;font-style:normal}
+@keyframes poke{0%,60%,100%{transform:translateY(0) scale(1)}75%{transform:translateY(-7px) scale(1.15)}}
 
-  /* ---------- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ ---------- */
-  .lang{
-    display:inline-flex;
-    background:var(--sand);
-    border-radius:999px;
-    padding:4px;
-    gap:2px;
-    box-shadow:inset 0 1px 2px rgba(74,52,42,.08);
-  }
+.bearbox{position:relative;aspect-ratio:1/1;max-width:560px;justify-self:center;width:100%}
+.bearbox canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.bearbox__tag{position:absolute;top:4%;right:2%;background:#fff;border-radius:20px;padding:12px 18px;
+  box-shadow:var(--sh);font-size:.8rem;font-weight:700;transform:rotate(4deg)}
+.bearbox__tag b{display:block;font-family:var(--disp);font-size:1.05rem}
+@media(max-width:900px){.hero__g{grid-template-columns:1fr;gap:10px}.bearbox{max-width:440px;order:-1}}
 
-  .lang__btn{
-    border:none;
-    background:transparent;
-    color:var(--muted);
-    font-family:'Nunito', sans-serif;
-    font-weight:700;
-    font-size:.8rem;
-    letter-spacing:.06em;
-    padding:7px 14px;
-    border-radius:999px;
-    cursor:pointer;
-    transition:background .2s ease, color .2s ease, box-shadow .2s ease;
-  }
+/* ---------- СТРІЧКА ---------- */
+.marquee{background:var(--ink);color:var(--paper);margin:40px 0 0;padding:16px 0;overflow:hidden;position:relative;z-index:2}
+.marquee div{display:flex;gap:34px;width:max-content;animation:slide 26s linear infinite}
+.marquee span{font-family:var(--disp);font-weight:700;letter-spacing:.06em;font-size:.9rem;
+  text-transform:uppercase;display:inline-flex;align-items:center;gap:34px;white-space:nowrap}
+.marquee span::after{content:"●";color:var(--butter);font-size:.7rem}
+@keyframes slide{to{transform:translateX(-50%)}}
 
-  .lang__btn:hover{color:var(--brown)}
+/* ---------- СЕКЦІЇ ---------- */
+section{padding:76px 0;position:relative;z-index:2}
+.sec-head{max-width:58ch;margin-bottom:44px}
+.sec-head h2{margin:14px 0 12px}
 
-  .lang__btn.is-active{
-    background:var(--white);
-    color:var(--terracotta-dark);
-    box-shadow:0 2px 6px -2px rgba(74,52,42,.25);
-  }
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border-radius:30px;padding:32px 28px;box-shadow:var(--sh);
+  transition:transform .4s cubic-bezier(.2,1.5,.35,1)}
+.card:hover{transform:translateY(-8px) rotate(-1deg)}
+.card__ic{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;font-size:1.9rem;
+  margin-bottom:20px;background:var(--butter);position:relative;
+  transition:transform .45s cubic-bezier(.2,1.7,.35,1)}
+.card:hover .card__ic{transform:rotate(10deg) scale(1.08)}
+.card__ic::after{content:"";position:absolute;inset:0;border-radius:inherit;background-image:var(--knit);opacity:.6}
+.card:nth-child(2) .card__ic{background:var(--mint)}
+.card:nth-child(3) .card__ic{background:var(--sky)}
+.card h3{font-size:1.24rem;margin-bottom:10px}
+.card p{color:var(--ink-soft);font-size:.96rem}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
 
-  /* ---------- HERO ---------- */
-  .hero{
-    padding:40px 0 90px;
-    text-align:center;
-    position:relative;
-  }
+/* роботи */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:var(--sh);
+  transition:transform .4s cubic-bezier(.2,1.5,.35,1)}
+.work:hover{transform:translateY(-10px)}
+.work__ph{aspect-ratio:4/3.3;display:grid;place-items:center;position:relative;background:#F6EDE3}
+.work__ph::after{content:"";position:absolute;inset:0;background-image:var(--knit);opacity:.55}
+.work__ph em{font-size:2.6rem;font-style:normal;position:relative;z-index:1;
+  transition:transform .45s cubic-bezier(.2,1.7,.35,1)}
+.work:hover .work__ph em{transform:scale(1.18) rotate(-6deg)}
+.work__ph small{position:absolute;bottom:12px;font-size:.68rem;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:#9C8880;z-index:1}
+.work__b{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.work__b b{font-family:var(--disp);font-size:1.02rem}
+.work__b span{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+@media(max-width:980px){.works{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.works{grid-template-columns:1fr}}
 
-  .hero__topbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:16px;
-    padding:10px 0 40px;
-  }
+/* CTA */
+.cta{background:var(--ink);color:var(--paper);border-radius:38px;padding:64px 40px;text-align:center;
+  position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;inset:0;background-image:var(--knit-big);pointer-events:none}
+.cta>*{position:relative;z-index:1}
+.cta h2{margin-bottom:14px}
+.cta p{color:rgba(255,248,240,.72);max-width:50ch;margin:0 auto 34px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.links a{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:999px;text-decoration:none;
+  font-family:var(--disp);font-weight:700;font-size:.92rem;background:rgba(255,248,240,.12);
+  border:1px solid rgba(255,248,240,.2);
+  transition:transform .3s cubic-bezier(.2,1.7,.35,1),background .3s,color .3s}
+.links a:hover{background:var(--coral);border-color:var(--coral);transform:translateY(-4px) scale(1.04)}
 
-  .hero__badge{
-    display:inline-block;
-    background:var(--sand);
-    color:var(--terracotta-dark);
-    font-size:.85rem;
-    letter-spacing:.15em;
-    text-transform:uppercase;
-    padding:8px 18px;
-    border-radius:999px;
-    margin-bottom:28px;
-    font-weight:600;
-  }
+footer{text-align:center;padding:46px 24px 72px;color:var(--ink-soft);font-size:.88rem;position:relative;z-index:2}
+footer b{color:var(--coral-dk)}
 
-  .hero__title{
-    font-family:'Cormorant Garamond', serif;
-    font-size:clamp(2.4rem, 6vw, 4.5rem);
-    line-height:1.05;
-    font-weight:700;
-    margin-bottom:22px;
-    color:var(--brown);
-  }
-
-  .hero__title em{
-    font-style:italic;
-    color:var(--terracotta);
-  }
-
-  .hero__subtitle{
-    max-width:620px;
-    margin:0 auto 40px;
-    font-size:1.15rem;
-    color:var(--muted);
-  }
-
-  .hero__actions{
-    display:flex;
-    gap:16px;
-    justify-content:center;
-    flex-wrap:wrap;
-  }
-
-  .btn{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    padding:14px 28px;
-    border-radius:999px;
-    font-weight:600;
-    text-decoration:none;
-    font-size:1rem;
-    transition:transform .2s ease, background .2s ease, color .2s ease;
-    border:2px solid transparent;
-  }
-
-  .btn--primary{
-    background:var(--terracotta);
-    color:#fff;
-    box-shadow:0 8px 20px -8px rgba(199,120,86,.6);
-  }
-  .btn--primary:hover{
-    background:var(--terracotta-dark);
-    transform:translateY(-2px);
-  }
-
-  .btn--ghost{
-    border-color:var(--brown);
-    color:var(--brown);
-  }
-  .btn--ghost:hover{
-    background:var(--brown);
-    color:var(--cream);
-    transform:translateY(-2px);
-  }
-
-  .yarn{
-    position:absolute;
-    width:70px;
-    height:70px;
-    border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, var(--sand), var(--terracotta));
-    opacity:.35;
-  }
-  .yarn::after{
-    content:"";
-    position:absolute;
-    inset:-6px;
-    border:2px dashed rgba(74,52,42,.35);
-    border-radius:50%;
-    animation:spin 18s linear infinite;
-  }
-  .yarn--1{top:80px;left:6%}
-  .yarn--2{top:120px;right:8%;width:45px;height:45px;background:radial-gradient(circle at 35% 30%, #E9F0E0, var(--sage))}
-  .yarn--3{bottom:20px;right:20%;width:32px;height:32px;background:radial-gradient(circle at 35% 30%, #F5E5D5, var(--terracotta-dark))}
-  @keyframes spin{to{transform:rotate(360deg)}}
-
-  /* ---------- О СЕКЦИИ ---------- */
-  section{padding:70px 0}
-
-  .section-title{
-    font-family:'Cormorant Garamond', serif;
-    font-size:clamp(2rem, 4.5vw, 3rem);
-    text-align:center;
-    margin-bottom:14px;
-    font-weight:700;
-  }
-
-  .section-subtitle{
-    text-align:center;
-    color:var(--muted);
-    max-width:600px;
-    margin:0 auto 50px;
-    font-size:1.05rem;
-  }
-
-  /* ---------- КАРТОЧКИ ---------- */
-  .cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
-    gap:24px;
-  }
-
-  .card{
-    background:var(--white);
-    border-radius:24px;
-    padding:36px 28px;
-    text-align:center;
-    border:1px solid rgba(74,52,42,.08);
-    transition:transform .3s ease, box-shadow .3s ease;
-  }
-
-  .card:hover{
-    transform:translateY(-6px);
-    box-shadow:0 20px 40px -20px rgba(74,52,42,.25);
-  }
-
-  .card__icon{
-    font-size:2.4rem;
-    margin-bottom:18px;
-    display:block;
-  }
-
-  .card__title{
-    font-family:'Cormorant Garamond', serif;
-    font-size:1.5rem;
-    margin-bottom:12px;
-    font-weight:700;
-  }
-
-  .card__text{
-    color:var(--muted);
-    font-size:.98rem;
-  }
-
-  /* ---------- ГАЛЕРЕЯ ---------- */
-  .gallery{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
-    gap:20px;
-  }
-
-  .gallery__item{
-    aspect-ratio:1/1;
-    border-radius:24px;
-    background:linear-gradient(135deg, var(--sand), var(--white));
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    color:var(--muted);
-    font-size:.9rem;
-    text-align:center;
-    padding:20px;
-    border:2px dashed rgba(199,120,86,.35);
-    transition:transform .3s ease;
-  }
-
-  .gallery__item:hover{transform:scale(1.03)}
-  .gallery__item span.emoji{font-size:2.2rem;margin-bottom:10px;display:block}
-  .gallery__item small{opacity:.7;font-size:.8rem;margin-top:4px;display:block}
-
-  /* ---------- КОНТАКТЫ ---------- */
-  .contact{
-    background:var(--brown);
-    color:var(--cream);
-    border-radius:40px;
-    padding:70px 40px;
-    text-align:center;
-    position:relative;
-    overflow:hidden;
-  }
-
-  .contact::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background-image:
-      radial-gradient(circle at 10% 20%, rgba(199,120,86,.25) 0, transparent 40%),
-      radial-gradient(circle at 90% 80%, rgba(143,163,126,.20) 0, transparent 40%);
-    pointer-events:none;
-  }
-
-  .contact > *{position:relative;z-index:1}
-
-  .contact .section-title{color:var(--cream)}
-  .contact__subtitle{
-    color:rgba(250,244,234,.75);
-    max-width:520px;
-    margin:0 auto 40px;
-  }
-
-  .contact__links{
-    display:flex;
-    gap:16px;
-    justify-content:center;
-    flex-wrap:wrap;
-  }
-
-  .contact__link{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    padding:14px 26px;
-    background:rgba(250,244,234,.1);
-    color:var(--cream);
-    text-decoration:none;
-    border-radius:999px;
-    font-weight:600;
-    border:1px solid rgba(250,244,234,.2);
-    transition:background .2s ease, transform .2s ease;
-  }
-
-  .contact__link:hover{
-    background:var(--terracotta);
-    border-color:var(--terracotta);
-    transform:translateY(-2px);
-  }
-
-  /* ---------- FOOTER ---------- */
-  footer{
-    text-align:center;
-    padding:40px 20px;
-    color:var(--muted);
-    font-size:.9rem;
-  }
-  footer strong{color:var(--terracotta);font-weight:600}
-
-  /* ---------- АДАПТИВ ---------- */
-  @media (max-width:600px){
-    .hero{padding:20px 0 60px}
-    .hero__topbar{padding:10px 0 30px;flex-wrap:wrap}
-    .logo__text{font-size:1.4rem}
-    .logo__mark{width:36px;height:36px;font-size:1rem}
-    .lang__btn{padding:6px 10px;font-size:.72rem}
-    section{padding:50px 0}
-    .contact{padding:50px 24px;border-radius:28px}
-    .hero__actions .btn{width:100%;justify-content:center}
-    .yarn--2{display:none}
-  }
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
 
-  <!-- ===== HERO ===== -->
-  <header class="hero">
-    <div class="yarn yarn--1"></div>
-    <div class="yarn yarn--2"></div>
-    <div class="yarn yarn--3"></div>
+<div class="blobs-bg" aria-hidden="true"><i></i><i></i><i></i></div>
 
-    <div class="container">
-      <div class="hero__topbar">
-        <a href="#" class="logo" aria-label="KrisToy">
-          <span class="logo__mark">🧶</span>
-          <span class="logo__text">Kris<em>Toy</em></span>
-        </a>
-
-        <div class="lang" role="group" aria-label="Language / Мова / Язык">
-          <button class="lang__btn is-active" data-lang="uk" lang="uk">UA</button>
-          <button class="lang__btn" data-lang="en" lang="en">EN</button>
-          <button class="lang__btn" data-lang="ru" lang="ru">RU</button>
-        </div>
-      </div>
-
-      <span class="hero__badge" data-i18n="hero_badge">Handmade · Ручна робота</span>
-      <h1 class="hero__title" data-i18n-html="hero_title">
-        В'язані іграшки,<br>зігріті <em>турботою</em>
-      </h1>
-      <p class="hero__subtitle" data-i18n-html="hero_subtitle">
-        <strong>KrisToy</strong> — м'які звірята, ляльки та малюки-брязкальця, зв'язані вручну з натуральних матеріалів. Кожна іграшка унікальна та створена з любов'ю для вашої дитини.
-      </p>
-      <div class="hero__actions">
-        <a href="#contact" class="btn btn--primary" data-i18n="btn_contact">Зв'язатися з нами</a>
-        <a href="#gallery" class="btn btn--ghost" data-i18n="btn_gallery">Переглянути роботи</a>
-      </div>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a href="#" class="logo"><span class="logo__mk">🧶</span><b>Kris<em>Toy</em></b></a>
+    <nav class="nav__l">
+      <a href="#about" data-i18n="nav_about">Чому ми</a>
+      <a href="#gallery" data-i18n="nav_gallery">Роботи</a>
+      <a href="#contact" data-i18n="nav_contact">Замовити</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Мова / Язык">
+      <button type="button" class="is-active" data-lang="uk" lang="uk">UA</button>
+      <button type="button" data-lang="en" lang="en">EN</button>
+      <button type="button" data-lang="ru" lang="ru">RU</button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <!-- ===== ПОЧЕМУ МЫ ===== -->
-  <section id="about">
-    <div class="container">
-      <h2 class="section-title" data-i18n="about_title">Чому KrisToy</h2>
-      <p class="section-subtitle" data-i18n="about_subtitle">Не просто іграшки — маленькі друзі, які залишаються поруч на роки</p>
-
-      <div class="cards">
-        <div class="card">
-          <span class="card__icon">🧵</span>
-          <h3 class="card__title" data-i18n="card1_title">Ручна робота</h3>
-          <p class="card__text" data-i18n="card1_text">Кожна іграшка в'яжеться вручну — без шаблонів і конвеєра. Унікальний дизайн і характер.</p>
-        </div>
-        <div class="card">
-          <span class="card__icon">🌿</span>
-          <h3 class="card__title" data-i18n="card2_title">Натуральні матеріали</h3>
-          <p class="card__text" data-i18n="card2_text">Гіпоалергенна пряжа та безпечний наповнювач. Підходить для малюків з перших місяців.</p>
-        </div>
-        <div class="card">
-          <span class="card__icon">🎨</span>
-          <h3 class="card__title" data-i18n="card3_title">На замовлення</h3>
-          <p class="card__text" data-i18n="card3_text">Зв'яжемо іграшку за вашим ескізом, улюбленого героя або в колір дитячої кімнати.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== ГАЛЕРЕЯ ===== -->
-  <section id="gallery">
-    <div class="container">
-      <h2 class="section-title" data-i18n="gallery_title">Наші роботи</h2>
-      <p class="section-subtitle" data-i18n="gallery_subtitle">Замініть ці заглушки на фотографії готових іграшок</p>
-
-      <div class="gallery">
-        <div class="gallery__item">
-          <span class="emoji">🐻</span>
-          <div data-i18n="item_bear">Ведмедик Тьопа</div>
-          <small data-i18n="photo_here">фото сюди</small>
-        </div>
-        <div class="gallery__item">
-          <span class="emoji">🐰</span>
-          <div data-i18n="item_bunny">Зайка Міла</div>
-          <small data-i18n="photo_here">фото сюди</small>
-        </div>
-        <div class="gallery__item">
-          <span class="emoji">🦊</span>
-          <div data-i18n="item_fox">Лисенятко Рудик</div>
-          <small data-i18n="photo_here">фото сюди</small>
-        </div>
-        <div class="gallery__item">
-          <span class="emoji">🐘</span>
-          <div data-i18n="item_elephant">Слоненя Пуф</div>
-          <small data-i18n="photo_here">фото сюди</small>
-        </div>
-        <div class="gallery__item">
-          <span class="emoji">🎀</span>
-          <div data-i18n="item_doll">Лялька Аліса</div>
-          <small data-i18n="photo_here">фото сюди</small>
-        </div>
-        <div class="gallery__item">
-          <span class="emoji">🌟</span>
-          <div data-i18n="item_mobile">Мобіль для малюка</div>
-          <small data-i18n="photo_here">фото сюди</small>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== КОНТАКТЫ ===== -->
-  <section id="contact">
-    <div class="container">
-      <div class="contact">
-        <h2 class="section-title" data-i18n="contact_title">Давайте знайомитися</h2>
-        <p class="contact__subtitle" data-i18n="contact_subtitle">
-          Напишіть нам у зручному месенджері — обговоримо замовлення, терміни та вартість. Працюємо з доставкою по всій країні.
+<main>
+  <section class="hero">
+    <div class="wrap hero__g">
+      <div>
+        <span class="eyebrow" data-i18n="hero_badge">Ручна робота</span>
+        <h1 data-i18n-html="hero_title">Іграшки, які <span>можна обіймати</span></h1>
+        <p class="lead" data-i18n-html="hero_subtitle">
+          <strong>KrisToy</strong> — м'які звірята, ляльки та брязкальця, зв'язані вручну
+          з гіпоалергенної пряжі й безпечного наповнювача. Кожна — у єдиному екземплярі.
         </p>
-
-        <div class="contact__links">
-          <!-- ЗАМЕНИТЕ ссылки на свои -->
-          <a class="contact__link" href="https://t.me/USERNAME" target="_blank" rel="noopener">✈️ Telegram</a>
-          <a class="contact__link" href="https://wa.me/79000000000" target="_blank" rel="noopener">💬 WhatsApp</a>
-          <a class="contact__link" href="https://instagram.com/USERNAME" target="_blank" rel="noopener">📷 Instagram</a>
-          <a class="contact__link" href="mailto:you@example.com">✉️ Email</a>
+        <div class="hero__b">
+          <a href="#contact" class="btn btn--p" data-i18n="btn_contact">Замовити іграшку</a>
+          <a href="#gallery" class="btn btn--s" data-i18n="btn_gallery">Подивитися роботи</a>
         </div>
+        <p class="hint"><i>👆</i> <span data-i18n="hint_poke">Торкніться ведмедика — він м'який</span></p>
+      </div>
+
+      <div class="bearbox">
+        <canvas id="bear" aria-label="В'язаний ведмедик, який мнеться під курсором"></canvas>
+        <div class="bearbox__tag"><b data-i18n="bear_name">Тьопа</b><span data-i18n="bear_sub">зв'язаний вручну</span></div>
       </div>
     </div>
   </section>
 
-  <footer>
-    © <span id="year"></span> <strong>KrisToy</strong> · <span data-i18n="footer">В'язані іграшки ручної роботи · Зроблено з ❤️</span>
-  </footer>
+  <div class="marquee" aria-hidden="true">
+    <div id="mq"></div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow" data-i18n="about_kicker">Чому KrisToy</span>
+        <h2 data-i18n="about_title">Не просто іграшки — маленькі друзі</h2>
+        <p class="lead" data-i18n="about_subtitle">Ті, що залишаються поруч на роки: переживають прання, обійми й переїзди.</p>
+      </div>
+      <div class="cards">
+        <article class="card rv"><div class="card__ic">🧵</div><h3 data-i18n="card1_title">Ручна робота</h3>
+          <p data-i18n="card1_text">Кожна іграшка в'яжеться вручну — без шаблонів і конвеєра. Свій дизайн і характер.</p></article>
+        <article class="card rv"><div class="card__ic">🌿</div><h3 data-i18n="card2_title">Натуральні матеріали</h3>
+          <p data-i18n="card2_text">Гіпоалергенна пряжа та безпечний наповнювач. Підходить для малюків із перших місяців.</p></article>
+        <article class="card rv"><div class="card__ic">🎨</div><h3 data-i18n="card3_title">На замовлення</h3>
+          <p data-i18n="card3_text">Зв'яжемо за вашим ескізом, улюбленого героя або в колір дитячої кімнати.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow" data-i18n="gallery_kicker">Портфоліо</span>
+        <h2 data-i18n="gallery_title">Наші роботи</h2>
+        <p class="lead" data-i18n="gallery_subtitle">Тут стануть реальні фото. Поки — м'які заглушки з фактурою полотна.</p>
+      </div>
+      <div class="works" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta rv">
+        <h2 data-i18n="contact_title">Давайте знайомитися</h2>
+        <p data-i18n="contact_subtitle">Напишіть у зручному месенджері — обговоримо замовлення, терміни та вартість. Доставка по всій країні.</p>
+        <div class="links">
+          <!-- ЗАМЕНИТЕ ссылки на свои -->
+          <a href="https://t.me/USERNAME" target="_blank" rel="noopener">✈️ Telegram</a>
+          <a href="https://wa.me/79000000000" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a href="https://instagram.com/USERNAME" target="_blank" rel="noopener">📷 Instagram</a>
+          <a href="mailto:you@example.com">✉️ Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> <b>KrisToy</b> · <span data-i18n="footer">В'язані іграшки ручної роботи · Зроблено з ❤️</span></footer>
 
 <script>
-/* ==================== ПЕРЕВОДЫ ==================== */
+/* ==================== ПЕРЕКЛАДИ ==================== */
 const I18N = {
   uk: {
-    html_lang: "uk",
-    title: "KrisToy — в'язані іграшки ручної роботи",
-    desc: "KrisToy — м'які в'язані іграшки ручної роботи для дітей. Зроблено з любов'ю.",
-    hero_badge: "Handmade · Ручна робота",
-    hero_title: "В'язані іграшки,<br>зігріті <em>турботою</em>",
-    hero_subtitle: "<strong>KrisToy</strong> — м'які звірята, ляльки та малюки-брязкальця, зв'язані вручну з натуральних матеріалів. Кожна іграшка унікальна та створена з любов'ю для вашої дитини.",
-    btn_contact: "Зв'язатися з нами",
-    btn_gallery: "Переглянути роботи",
-    about_title: "Чому KrisToy",
-    about_subtitle: "Не просто іграшки — маленькі друзі, які залишаються поруч на роки",
-    card1_title: "Ручна робота",
-    card1_text: "Кожна іграшка в'яжеться вручну — без шаблонів і конвеєра. Унікальний дизайн і характер.",
-    card2_title: "Натуральні матеріали",
-    card2_text: "Гіпоалергенна пряжа та безпечний наповнювач. Підходить для малюків з перших місяців.",
-    card3_title: "На замовлення",
-    card3_text: "Зв'яжемо іграшку за вашим ескізом, улюбленого героя або в колір дитячої кімнати.",
-    gallery_title: "Наші роботи",
-    gallery_subtitle: "Замініть ці заглушки на фотографії готових іграшок",
-    item_bear: "Ведмедик Тьопа",
-    item_bunny: "Зайка Міла",
-    item_fox: "Лисенятко Рудик",
-    item_elephant: "Слоненя Пуф",
-    item_doll: "Лялька Аліса",
-    item_mobile: "Мобіль для малюка",
-    photo_here: "фото сюди",
-    contact_title: "Давайте знайомитися",
-    contact_subtitle: "Напишіть нам у зручному месенджері — обговоримо замовлення, терміни та вартість. Працюємо з доставкою по всій країні.",
-    footer: "В'язані іграшки ручної роботи · Зроблено з ❤️"
+    html_lang:"uk",
+    title:"KrisToy — в'язані іграшки ручної роботи",
+    desc:"KrisToy — м'які в'язані іграшки ручної роботи для дітей. Зроблено з любов'ю.",
+    nav_about:"Чому ми", nav_gallery:"Роботи", nav_contact:"Замовити",
+    hero_badge:"Ручна робота",
+    hero_title:"Іграшки, які <span>можна обіймати</span>",
+    hero_subtitle:"<strong>KrisToy</strong> — м'які звірята, ляльки та брязкальця, зв'язані вручну з гіпоалергенної пряжі й безпечного наповнювача. Кожна — у єдиному екземплярі.",
+    btn_contact:"Замовити іграшку", btn_gallery:"Подивитися роботи",
+    hint_poke:"Торкніться ведмедика — він м'який",
+    bear_name:"Тьопа", bear_sub:"зв'язаний вручну",
+    about_kicker:"Чому KrisToy",
+    about_title:"Не просто іграшки — маленькі друзі",
+    about_subtitle:"Ті, що залишаються поруч на роки: переживають прання, обійми й переїзди.",
+    card1_title:"Ручна робота",
+    card1_text:"Кожна іграшка в'яжеться вручну — без шаблонів і конвеєра. Свій дизайн і характер.",
+    card2_title:"Натуральні матеріали",
+    card2_text:"Гіпоалергенна пряжа та безпечний наповнювач. Підходить для малюків із перших місяців.",
+    card3_title:"На замовлення",
+    card3_text:"Зв'яжемо за вашим ескізом, улюбленого героя або в колір дитячої кімнати.",
+    gallery_kicker:"Портфоліо", gallery_title:"Наші роботи",
+    gallery_subtitle:"Тут стануть реальні фото. Поки — м'які заглушки з фактурою полотна.",
+    photo_here:"фото сюди",
+    contact_title:"Давайте знайомитися",
+    contact_subtitle:"Напишіть у зручному месенджері — обговоримо замовлення, терміни та вартість. Доставка по всій країні.",
+    footer:"В'язані іграшки ручної роботи · Зроблено з ❤️",
+    marquee:["Ручна робота","Гіпоалергенна пряжа","Безпечний наповнювач","Один майстер",
+             "Без конвеєра","Доставка по країні","На замовлення","Можна прати"],
+    works:[
+      {e:"🐻", n:"Ведмедик Тьопа", t:"звірята"},
+      {e:"🐰", n:"Зайка Міла",    t:"звірята"},
+      {e:"🦊", n:"Лисенятко Рудик", t:"звірята"},
+      {e:"🐘", n:"Слоненя Пуф",   t:"звірята"},
+      {e:"🎀", n:"Лялька Аліса",  t:"ляльки"},
+      {e:"🌟", n:"Мобіль для малюка", t:"немовлятам"}
+    ]
   },
   en: {
-    html_lang: "en",
-    title: "KrisToy — hand-knitted toys",
-    desc: "KrisToy — soft hand-knitted toys for children. Made with love.",
-    hero_badge: "Handmade · Handcrafted",
-    hero_title: "Knitted toys,<br>warmed with <em>care</em>",
-    hero_subtitle: "<strong>KrisToy</strong> — soft animals, dolls and baby rattles, hand-knitted from natural materials. Each toy is unique and made with love for your child.",
-    btn_contact: "Get in touch",
-    btn_gallery: "View works",
-    about_title: "Why KrisToy",
-    about_subtitle: "Not just toys — little friends that stay by your side for years",
-    card1_title: "Handmade",
-    card1_text: "Every toy is knitted by hand — no templates, no assembly line. Unique design and character.",
-    card2_title: "Natural materials",
-    card2_text: "Hypoallergenic yarn and safe filling. Suitable for babies from the first months.",
-    card3_title: "Made to order",
-    card3_text: "We'll knit a toy from your sketch, your favourite character or in the colours of the nursery.",
-    gallery_title: "Our works",
-    gallery_subtitle: "Replace these placeholders with photos of finished toys",
-    item_bear: "Teddy bear Tyopa",
-    item_bunny: "Bunny Mila",
-    item_fox: "Little fox Ryzhyk",
-    item_elephant: "Baby elephant Poof",
-    item_doll: "Doll Alisa",
-    item_mobile: "Baby mobile",
-    photo_here: "photo here",
-    contact_title: "Let's get acquainted",
-    contact_subtitle: "Message us in your favourite messenger — we'll discuss the order, timing and price. We ship nationwide.",
-    footer: "Hand-knitted toys · Made with ❤️"
+    html_lang:"en",
+    title:"KrisToy — hand-knitted toys",
+    desc:"KrisToy — soft hand-knitted toys for children. Made with love.",
+    nav_about:"Why us", nav_gallery:"Works", nav_contact:"Order",
+    hero_badge:"Handmade",
+    hero_title:"Toys you can <span>hug</span>",
+    hero_subtitle:"<strong>KrisToy</strong> — soft animals, dolls and rattles hand-knitted from hypoallergenic yarn with safe filling. Every one is a single piece.",
+    btn_contact:"Order a toy", btn_gallery:"See the works",
+    hint_poke:"Touch the bear — he is soft",
+    bear_name:"Tyopa", bear_sub:"hand-knitted",
+    about_kicker:"Why KrisToy",
+    about_title:"Not just toys — little friends",
+    about_subtitle:"The kind that stay for years: they survive washing, hugs and moving house.",
+    card1_title:"Handmade",
+    card1_text:"Every toy is knitted by hand — no templates, no assembly line. Its own design and character.",
+    card2_title:"Natural materials",
+    card2_text:"Hypoallergenic yarn and safe filling. Suitable for babies from the first months.",
+    card3_title:"Made to order",
+    card3_text:"We knit from your sketch, your favourite character or in the colours of the nursery.",
+    gallery_kicker:"Portfolio", gallery_title:"Our works",
+    gallery_subtitle:"Real photos will go here. For now — soft placeholders with knitted texture.",
+    photo_here:"photo here",
+    contact_title:"Let's get acquainted",
+    contact_subtitle:"Message us in your favourite messenger — we'll discuss the order, timing and price. We ship nationwide.",
+    footer:"Hand-knitted toys · Made with ❤️",
+    marquee:["Handmade","Hypoallergenic yarn","Safe filling","One maker",
+             "No assembly line","Nationwide delivery","Made to order","Machine washable"],
+    works:[
+      {e:"🐻", n:"Teddy bear Tyopa", t:"animals"},
+      {e:"🐰", n:"Bunny Mila",       t:"animals"},
+      {e:"🦊", n:"Little fox Ryzhyk", t:"animals"},
+      {e:"🐘", n:"Baby elephant Poof", t:"animals"},
+      {e:"🎀", n:"Doll Alisa",       t:"dolls"},
+      {e:"🌟", n:"Baby mobile",      t:"for babies"}
+    ]
   },
   ru: {
-    html_lang: "ru",
-    title: "KrisToy — вязаные игрушки ручной работы",
-    desc: "KrisToy — мягкие вязаные игрушки ручной работы для детей. Сделано с любовью.",
-    hero_badge: "Handmade · Ручная работа",
-    hero_title: "Вязаные игрушки,<br>согретые <em>заботой</em>",
-    hero_subtitle: "<strong>KrisToy</strong> — мягкие зверята, куклы и малыши-погремушки, связанные вручную из натуральных материалов. Каждая игрушка уникальна и создана с любовью для вашего ребёнка.",
-    btn_contact: "Связаться с нами",
-    btn_gallery: "Посмотреть работы",
-    about_title: "Почему KrisToy",
-    about_subtitle: "Не просто игрушки — маленькие друзья, которые остаются рядом на годы",
-    card1_title: "Ручная работа",
-    card1_text: "Каждая игрушка вяжется вручную — без шаблонов и конвейера. Уникальный дизайн и характер.",
-    card2_title: "Натуральные материалы",
-    card2_text: "Гипоаллергенная пряжа и безопасный наполнитель. Подходит для малышей с первых месяцев.",
-    card3_title: "На заказ",
-    card3_text: "Свяжем игрушку по вашему эскизу, любимого героя или в цвет детской комнаты.",
-    gallery_title: "Наши работы",
-    gallery_subtitle: "Замените эти заглушки на фотографии готовых игрушек",
-    item_bear: "Мишка Тёпа",
-    item_bunny: "Зайка Мила",
-    item_fox: "Лисёнок Рыжик",
-    item_elephant: "Слонёнок Пуф",
-    item_doll: "Кукла Алиса",
-    item_mobile: "Мобиль для малыша",
-    photo_here: "фото сюда",
-    contact_title: "Давайте знакомиться",
-    contact_subtitle: "Напишите нам в удобном мессенджере — обсудим заказ, сроки и стоимость. Работаем с доставкой по всей стране.",
-    footer: "Вязаные игрушки ручной работы · Сделано с ❤️"
+    html_lang:"ru",
+    title:"KrisToy — вязаные игрушки ручной работы",
+    desc:"KrisToy — мягкие вязаные игрушки ручной работы для детей. Сделано с любовью.",
+    nav_about:"Почему мы", nav_gallery:"Работы", nav_contact:"Заказать",
+    hero_badge:"Ручная работа",
+    hero_title:"Игрушки, которые <span>можно обнимать</span>",
+    hero_subtitle:"<strong>KrisToy</strong> — мягкие зверята, куклы и погремушки, связанные вручную из гипоаллергенной пряжи с безопасным наполнителем. Каждая — в единственном экземпляре.",
+    btn_contact:"Заказать игрушку", btn_gallery:"Посмотреть работы",
+    hint_poke:"Коснитесь мишки — он мягкий",
+    bear_name:"Тёпа", bear_sub:"связан вручную",
+    about_kicker:"Почему KrisToy",
+    about_title:"Не просто игрушки — маленькие друзья",
+    about_subtitle:"Те, кто остаётся рядом годами: переживают стирку, объятия и переезды.",
+    card1_title:"Ручная работа",
+    card1_text:"Каждая игрушка вяжется вручную — без шаблонов и конвейера. Свой дизайн и характер.",
+    card2_title:"Натуральные материалы",
+    card2_text:"Гипоаллергенная пряжа и безопасный наполнитель. Подходит для малышей с первых месяцев.",
+    card3_title:"На заказ",
+    card3_text:"Свяжем по вашему эскизу, любимого героя или в цвет детской комнаты.",
+    gallery_kicker:"Портфолио", gallery_title:"Наши работы",
+    gallery_subtitle:"Здесь будут настоящие фото. Пока — мягкие заглушки с фактурой полотна.",
+    photo_here:"фото сюда",
+    contact_title:"Давайте знакомиться",
+    contact_subtitle:"Напишите в удобном мессенджере — обсудим заказ, сроки и стоимость. Работаем с доставкой по всей стране.",
+    footer:"Вязаные игрушки ручной работы · Сделано с ❤️",
+    marquee:["Ручная работа","Гипоаллергенная пряжа","Безопасный наполнитель","Один мастер",
+             "Без конвейера","Доставка по стране","На заказ","Можно стирать"],
+    works:[
+      {e:"🐻", n:"Мишка Тёпа",    t:"зверята"},
+      {e:"🐰", n:"Зайка Мила",    t:"зверята"},
+      {e:"🦊", n:"Лисёнок Рыжик", t:"зверята"},
+      {e:"🐘", n:"Слонёнок Пуф",  t:"зверята"},
+      {e:"🎀", n:"Кукла Алиса",   t:"куклы"},
+      {e:"🌟", n:"Мобиль для малыша", t:"малышам"}
+    ]
   }
 };
 
-/* ==================== ЛОГИКА ==================== */
+/* ==================== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ==================== */
 const STORAGE_KEY = "KrisToy_lang";
 const DEFAULT_LANG = "uk";
+
+function renderWorks(dict){
+  const grid = document.getElementById("grid");
+  if(!grid) return;
+  grid.innerHTML = dict.works.map(function(w){
+    return '<article class="work rv in"><div class="work__ph"><em>' + w.e + '</em>' +
+      '<small>' + dict.photo_here + '</small></div>' +
+      '<div class="work__b"><b>' + w.n + '</b><span>' + w.t + '</span></div></article>';
+  }).join('');
+}
+
+function renderMarquee(dict){
+  const mq = document.getElementById("mq");
+  if(!mq) return;
+  const one = dict.marquee.map(function(w){ return "<span>" + w + "</span>"; }).join("");
+  mq.innerHTML = one + one;
+}
 
 function setLanguage(lang){
   if(!I18N[lang]) lang = DEFAULT_LANG;
   const dict = I18N[lang];
 
-  /* <html lang> */
   document.documentElement.lang = dict.html_lang;
-
-  /* <title> и <meta description> */
   document.title = dict.title;
   const desc = document.querySelector('meta[name="description"]');
   if(desc) desc.setAttribute("content", dict.desc);
 
-  /* Тексты через data-i18n */
-  document.querySelectorAll("[data-i18n]").forEach(el => {
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
     const key = el.dataset.i18n;
     if(dict[key] != null) el.textContent = dict[key];
   });
-
-  /* HTML-контент через data-i18n-html */
-  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){
     const key = el.dataset.i18nHtml;
     if(dict[key] != null) el.innerHTML = dict[key];
   });
 
-  /* Активная кнопка */
-  document.querySelectorAll(".lang__btn").forEach(btn => {
+  renderWorks(dict);
+  renderMarquee(dict);
+
+  document.querySelectorAll(".lang button").forEach(function(btn){
     btn.classList.toggle("is-active", btn.dataset.lang === lang);
   });
 
-  /* Запомнить */
-  try { localStorage.setItem(STORAGE_KEY, lang); } catch(e){}
+  try{ localStorage.setItem(STORAGE_KEY, lang); }catch(e){}
 }
 
-/* Обработчик кнопок */
-document.querySelectorAll(".lang__btn").forEach(btn => {
-  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+document.querySelectorAll(".lang button").forEach(function(btn){
+  btn.addEventListener("click", function(){ setLanguage(btn.dataset.lang); });
 });
 
-/* Год в футере */
-document.getElementById("year").textContent = new Date().getFullYear();
-
-/* Стартовый язык: из localStorage или украинский по умолчанию */
 let initial = DEFAULT_LANG;
-try {
+try{
   const saved = localStorage.getItem(STORAGE_KEY);
   if(saved && I18N[saved]) initial = saved;
-} catch(e){}
+}catch(e){}
+
+document.getElementById("year").textContent = new Date().getFullYear();
 setLanguage(initial);
+
+/* ==================== ВЕДМЕДИК: М'ЯКОТІЛА ФІЗИКА ==================== */
+(function(){
+  "use strict";
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = document.getElementById('bear');
+  const ctx = cv ? cv.getContext('2d') : null;
+  if(!cv || !ctx) return;
+
+  let W=0,H=0,S=1,dpr=1;
+  const ptr = {x:-9999,y:-9999,on:false};
+  let body, earL, earR;
+
+  function mkBlob(cx,cy,r,n){
+    const pts=[];
+    for(let i=0;i<n;i++){
+      const a = i/n*Math.PI*2, ox = Math.cos(a)*r, oy = Math.sin(a)*r;
+      pts.push({ox:ox, oy:oy, x:cx+ox, y:cy+oy, rx:cx+ox, ry:cy+oy, vx:0, vy:0});
+    }
+    return {cx:cx, cy:cy, pts:pts};
+  }
+
+  function build(){
+    S = Math.min(W,H)/560;
+    body = mkBlob(W*.5, H*.56, 150*S, 30);
+    earL = mkBlob(W*.5 - 96*S, H*.30, 50*S, 18);
+    earR = mkBlob(W*.5 + 96*S, H*.30, 50*S, 18);
+  }
+
+  function resize(){
+    const r = cv.parentElement.getBoundingClientRect();
+    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    dpr = Math.min(window.devicePixelRatio||1, 2);
+    cv.width = Math.floor(W*dpr); cv.height = Math.floor(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    build();
+  }
+
+  const K_RAD = 130, K_PUSH = 7.5;
+
+  function stepBlob(b, t, phase){
+    const k = reduce ? 1 : 1 + Math.sin(t/900 + phase)*.016;
+    for(let i=0;i<b.pts.length;i++){
+      const p = b.pts[i];
+      p.rx = b.cx + p.ox*k;
+      p.ry = b.cy + p.oy*k;
+      p.vx += (p.rx - p.x)*.055;
+      p.vy += (p.ry - p.y)*.055;
+      if(ptr.on && !reduce){
+        const R = K_RAD*S;
+        const dx = p.x - ptr.x, dy = p.y - ptr.y;
+        const d2 = dx*dx + dy*dy;
+        if(d2 < R*R){
+          const d = Math.sqrt(d2) || 1;
+          const f = (1 - d/R)*K_PUSH;
+          p.vx += dx/d*f; p.vy += dy/d*f;
+        }
+      }
+      p.vx *= .90; p.vy *= .90;
+      p.x += p.vx; p.y += p.vy;
+    }
+  }
+
+  function centroid(b){
+    let x=0,y=0;
+    for(const p of b.pts){ x+=p.x; y+=p.y; }
+    return {x:x/b.pts.length, y:y/b.pts.length};
+  }
+
+  function spline(b){
+    const p = b.pts, n = p.length;
+    ctx.beginPath();
+    for(let i=0;i<n;i++){
+      const p0 = p[(i-1+n)%n], p1 = p[i], p2 = p[(i+1)%n], p3 = p[(i+2)%n];
+      if(i===0) ctx.moveTo(p1.x,p1.y);
+      ctx.bezierCurveTo(
+        p1.x + (p2.x-p0.x)/6, p1.y + (p2.y-p0.y)/6,
+        p2.x - (p3.x-p1.x)/6, p2.y - (p3.y-p1.y)/6,
+        p2.x, p2.y);
+    }
+    ctx.closePath();
+  }
+
+  function stitches(x,y,w,h,size,color,alpha){
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(1, 1.5*S);
+    ctx.lineCap = 'round';
+    const rows = Math.ceil(h/size), cols = Math.ceil(w/size);
+    for(let r=0;r<rows;r++){
+      const yy = y + r*size;
+      const off = (r%2) ? size/2 : 0;
+      for(let c=-1;c<=cols;c++){
+        const xx = x + c*size + off;
+        ctx.beginPath();
+        ctx.moveTo(xx, yy + size*.85);
+        ctx.quadraticCurveTo(xx + size*.25, yy + size*.02, xx + size*.5, yy + size*.85);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function push(px,py,amount){
+    if(!ptr.on || reduce) return {x:0,y:0};
+    const R = K_RAD*S*3;
+    const dx = px - ptr.x, dy = py - ptr.y;
+    const d2 = dx*dx + dy*dy;
+    if(d2 > R*R) return {x:0,y:0};
+    const d = Math.sqrt(d2) || 1;
+    const f = (1 - d/R)*amount*S;
+    return {x: dx/d*f, y: dy/d*f};
+  }
+
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    stepBlob(earL,t,0); stepBlob(earR,t,2.1); stepBlob(body,t,1.1);
+
+    const c = centroid(body);
+
+    ctx.save();
+    ctx.globalAlpha = .16;
+    ctx.fillStyle = '#2C211D';
+    ctx.beginPath();
+    ctx.ellipse(c.x, c.y + 178*S, 150*S + Math.sin(t/1200)*6*S, 26*S, 0, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+
+    [earL, earR].forEach(function(b){
+      const bc = centroid(b);
+      ctx.save();
+      spline(b);
+      ctx.fillStyle = '#C98A5E';
+      ctx.fill();
+      ctx.clip();
+      stitches(bc.x - 70*S, bc.y - 70*S, 140*S, 140*S, 15*S, '#7E4F2E', .35);
+      ctx.restore();
+      ctx.save();
+      ctx.fillStyle = '#F2BFA5';
+      ctx.globalAlpha = .85;
+      ctx.beginPath();
+      ctx.ellipse(bc.x, bc.y + 6*S, 24*S, 26*S, 0, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    ctx.save();
+    spline(body);
+    const g = ctx.createLinearGradient(c.x - 150*S, c.y - 150*S, c.x + 150*S, c.y + 160*S);
+    g.addColorStop(0, '#D79A6C');
+    g.addColorStop(1, '#B87A4E');
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.clip();
+    stitches(c.x - 190*S, c.y - 190*S, 380*S, 400*S, 19*S, '#7E4F2E', .3);
+    ctx.restore();
+
+    const mo = push(c.x, c.y + 34*S, 12);
+    ctx.save();
+    ctx.fillStyle = '#F6E3C9';
+    ctx.beginPath();
+    ctx.ellipse(c.x + mo.x, c.y + 34*S + mo.y, 78*S, 58*S, 0, 0, Math.PI*2);
+    ctx.fill();
+    ctx.clip();
+    stitches(c.x - 78*S + mo.x, c.y - 24*S + mo.y, 156*S, 116*S, 15*S, '#B99268', .45);
+    ctx.restore();
+
+    const eL = push(c.x - 52*S, c.y - 26*S, 14);
+    const eR = push(c.x + 52*S, c.y - 26*S, 14);
+    [[c.x - 52*S + eL.x, c.y - 26*S + eL.y], [c.x + 52*S + eR.x, c.y - 26*S + eR.y]].forEach(function(p){
+      ctx.fillStyle = '#3A2A22';
+      ctx.beginPath(); ctx.ellipse(p[0], p[1], 12*S, 13.5*S, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.9)';
+      ctx.beginPath(); ctx.arc(p[0] - 4*S, p[1] - 5*S, 4*S, 0, Math.PI*2); ctx.fill();
+    });
+
+    const no = push(c.x, c.y + 12*S, 14);
+    const nx = c.x + no.x, ny = c.y + 12*S + no.y;
+    ctx.fillStyle = '#3A2A22';
+    ctx.beginPath();
+    ctx.moveTo(nx - 12*S, ny - 4*S);
+    ctx.quadraticCurveTo(nx, ny - 12*S, nx + 12*S, ny - 4*S);
+    ctx.quadraticCurveTo(nx, ny + 10*S, nx - 12*S, ny - 4*S);
+    ctx.fill();
+
+    ctx.strokeStyle = '#3A2A22';
+    ctx.lineWidth = 2.4*S;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(nx, ny + 9*S); ctx.lineTo(nx, ny + 18*S);
+    ctx.moveTo(nx, ny + 18*S); ctx.quadraticCurveTo(nx - 12*S, ny + 28*S, nx - 22*S, ny + 17*S);
+    ctx.moveTo(nx, ny + 18*S); ctx.quadraticCurveTo(nx + 12*S, ny + 28*S, nx + 22*S, ny + 17*S);
+    ctx.stroke();
+
+    ctx.save();
+    ctx.globalAlpha = .38;
+    ctx.fillStyle = '#FF9E8A';
+    ctx.beginPath(); ctx.ellipse(c.x - 96*S, c.y + 16*S, 20*S, 13*S, 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(c.x + 96*S, c.y + 16*S, 20*S, 13*S, 0, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  cv.addEventListener('pointermove', function(e){
+    const r = cv.getBoundingClientRect();
+    ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.on = true;
+  });
+  cv.addEventListener('pointerleave', function(){ ptr.on = false; ptr.x = ptr.y = -9999; });
+  cv.addEventListener('pointerdown', function(){
+    if(!ptr.on) return;
+    for(const p of body.pts){
+      const dx = p.x - ptr.x, dy = p.y - ptr.y, d = Math.sqrt(dx*dx+dy*dy)||1;
+      const f = Math.max(0, 1 - d/(K_RAD*S*1.6))*22;
+      p.vx += dx/d*f; p.vy += dy/d*f;
+    }
+  });
+
+  (function loop(t){
+    draw(t||0);
+    if(!reduce) requestAnimationFrame(loop);
+  })(0);
+})();
+
+/* ==================== ПОЯВА БЛОКІВ ==================== */
+(function(){
+  const io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12, rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+})();
 </script>
 </body>
 </html>
